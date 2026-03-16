@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fullstack Weather App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white flex justify-center items-center min-h-screen p-4 font-sans text-gray-800">
+
+    <div class="bg-white p-6 md:p-8 max-w-4xl w-full relative">
+        <div id="loading" class="absolute inset-0 bg-white/90 z-10 flex flex-col items-center justify-center rounded-2xl">
+            <div class="loader mb-4"></div>
+            <p class="text-gray-500 font-medium">Đang tải dữ liệu thực tế...</p>
+        </div>
+
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold mb-1" id="location-name">Hà Nội, Vietnam</h1>
+            <p class="text-gray-500 text-sm" id="current-time">Đang cập nhật...</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-8 mb-8">
+            <div class="flex items-center gap-4">
+                <svg id="current-icon" class="w-20 h-20 text-gray-800" fill="currentColor" viewBox="0 0 24 24"></svg>
+                <div class="flex items-start">
+                    <span class="text-7xl font-medium tracking-tighter" id="current-temp">--</span>
+                    <span class="text-3xl font-medium mt-2">°F</span>
+                </div>
+            </div>
+            
+            <div class="text-sm text-gray-600 border-l border-gray-200 pl-6 space-y-1">
+                <p>Precipitation: <span class="text-gray-800" id="current-precip">--%</span></p>
+                <p>Humidity: <span class="text-gray-800" id="current-humidity">--%</span></p>
+                <p>Wind: <span class="text-gray-800" id="current-wind">-- mph</span></p>
+                <p>UV Index: <span class="text-gray-800" id="current-uv">2</span></p>
+            </div>
+        </div>
+
+        <div id="tabs-container" class="flex gap-2 overflow-x-auto no-scrollbar mb-4 pb-2"></div>
+        
+        <div id="hourly-container" class="border border-gray-200 rounded-xl p-4 flex justify-between overflow-x-auto min-w-full text-center text-sm mb-6 transition-opacity duration-300"></div>
+
+        <div id="daily-container" class="flex justify-between items-center text-sm font-medium border-t border-gray-100 pt-6 overflow-x-auto gap-4 no-scrollbar">
+            </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
